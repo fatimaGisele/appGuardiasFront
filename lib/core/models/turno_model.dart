@@ -21,7 +21,7 @@ class Turno {
 
   factory Turno.fromJson(Map<String, dynamic> json) {
     return Turno(
-      id: (json['idTurno'] ?? 0) as int,
+      id: (json['idturno'] ?? 0) as int,
       nombre: json['nombre'] ??'',
       descripcion: json['descripcion'],
       estado: json['estado'] ?? 'programado',

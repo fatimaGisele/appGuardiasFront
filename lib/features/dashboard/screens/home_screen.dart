@@ -9,6 +9,7 @@ import '../../../core/services/storage_service.dart';
 import '../../../core/services/turno_service.dart';
 import '../widgets/stat_card.dart';
 import '../widgets/turno_card.dart';
+import '../widgets/turno_detalle_sheet.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -462,7 +463,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           (context, index) => TurnoCard(
                             turno: _turnos[index],
                             onTap: () =>
-                                context.go('/turnos/${_turnos[index].id}'),
+                                mostrarDetalleTurno(context,_turnos[index]),
                           ),
                           childCount: _turnos.length,
                         ),
