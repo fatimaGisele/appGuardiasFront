@@ -9,6 +9,7 @@ class ApiConstants {
   //Auth
   static const String login = '$baseUrl/auth/login/';
   static const String register = '$baseUrl/auth/register/';
+  static const String tokenRefresh = '$baseUrl/token/refresh/';
 
   //Turnos
   static const String turnos = '$baseUrl/turnos/';
@@ -16,6 +17,7 @@ class ApiConstants {
 
   //Usuarios
   static const String usuarios = '$baseUrl/usuarios/';
+  static const String cambiarPassword = '$baseUrl/usuarios/cambiar-password/';
 
   //calendario
   static const String calendario = '$baseUrl/calendario/';

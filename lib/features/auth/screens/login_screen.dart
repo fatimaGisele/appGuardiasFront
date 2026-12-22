@@ -38,7 +38,12 @@ class _LoginScreenState extends State<LoginScreen> {
     if (!mounted) return;
 
     if (result['success']) {
-      context.go('/home');
+      final usuario = result['data']['usuario'];
+      if (usuario != null && usuario['debe_cambiar_password'] == true) {
+        context.go('/cambiar-password');
+      } else {
+        context.go('/home');
+      }
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -70,7 +75,10 @@ class _LoginScreenState extends State<LoginScreen> {
                 const SizedBox(height: 24),
                 Text('Sistema de Guardias', style: AppTextStyles.heading1),
                 const SizedBox(height: 8),
-                Text('Iniciá sesión para continuar', style: AppTextStyles.bodySecondary),
+                Text(
+                  'Iniciá sesión para continuar',
+                  style: AppTextStyles.bodySecondary,
+                ),
                 const SizedBox(height: 40),
 
                 // Card formulario
@@ -88,7 +96,8 @@ class _LoginScreenState extends State<LoginScreen> {
                           keyboardType: TextInputType.emailAddress,
                           prefixIcon: Icons.email_outlined,
                           validator: (v) {
-                            if (v == null || v.isEmpty) return 'Ingresá tu email';
+                            if (v == null || v.isEmpty)
+                              return 'Ingresá tu email';
                             if (!v.contains('@')) return 'Email inválido';
                             return null;
                           },
@@ -107,11 +116,13 @@ class _LoginScreenState extends State<LoginScreen> {
                               color: AppColors.textSecondary,
                               size: 20,
                             ),
-                            onPressed: () =>
-                                setState(() => _obscurePassword = !_obscurePassword),
+                            onPressed: () => setState(
+                              () => _obscurePassword = !_obscurePassword,
+                            ),
                           ),
-                          validator: (v) =>
-                              v == null || v.isEmpty ? 'Ingresá tu contraseña' : null,
+                          validator: (v) => v == null || v.isEmpty
+                              ? 'Ingresá tu contraseña'
+                              : null,
                         ),
                         const SizedBox(height: 8),
                         SizedBox(
@@ -129,7 +140,10 @@ class _LoginScreenState extends State<LoginScreen> {
                                       strokeWidth: 2,
                                     ),
                                   )
-                                : Text('Iniciar sesión', style: AppTextStyles.button),
+                                : Text(
+                                    'Iniciar sesión',
+                                    style: AppTextStyles.button,
+                                  ),
                           ),
                         ),
                       ],
@@ -140,7 +154,10 @@ class _LoginScreenState extends State<LoginScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text('¿No tenés cuenta? ', style: AppTextStyles.bodySecondary),
+                    Text(
+                      '¿No tenés cuenta? ',
+                      style: AppTextStyles.bodySecondary,
+                    ),
                     GestureDetector(
                       onTap: () => context.go('/register'),
                       child: Text('Registrate', style: AppTextStyles.link),

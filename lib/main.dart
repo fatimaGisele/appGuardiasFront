@@ -8,6 +8,7 @@ import 'package:guardias_front/firebase_options.dart';
 import 'router/app_router.dart';
 import 'core/constants/app_theme.dart';
 import 'package:flutter/foundation.dart';
+import 'core/services/api_client.dart';
 
 @pragma('vm:entry-point')
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
@@ -16,6 +17,7 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  ApiCliente.alExpirarSesion = () => appRouter.go('/login');
   await initializeDateFormatting('es', null);
 
   await Firebase.initializeApp(

@@ -109,13 +109,27 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                         ],
                       ),
-                      IconButton(
-                        onPressed: _logout,
-                        icon: const Icon(
-                          Icons.logout_rounded,
-                          color: AppColors.textSecondary,
-                        ),
-                      ),
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          IconButton(
+                            tooltip: 'Cambiar contraseña',
+                            onPressed: () => context.push('/cambiar-password'),
+                            icon: const Icon(
+                              Icons.lock_reset_rounded,
+                              color: AppColors.textSecondary,
+                            ),
+                          ),
+                          IconButton(
+                            tooltip: 'Cerrar sesión',
+                            onPressed: _logout,
+                            icon: const Icon(
+                              Icons.logout_rounded,
+                              color: AppColors.textSecondary,
+                            ),
+                          ),
+                        ],
+                      ),  
                     ],
                   ),
                 ),

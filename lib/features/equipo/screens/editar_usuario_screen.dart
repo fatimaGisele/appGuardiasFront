@@ -5,6 +5,8 @@ import '../../../core/services/api_client.dart';
 import '../../../core/constants/api_constants.dart';
 import '../../auth/widgets/auth_text_field.dart';
 import 'dart:convert';
+import 'package:flutter/services.dart';
+import '../../../core/services/usuario_service.dart';
 
 class EditarUsuarioScreen extends StatefulWidget {
   final Map<String, dynamic> usuario;
@@ -144,6 +146,84 @@ class _EditarUsuarioScreenState extends State<EditarUsuarioScreen> {
       );
     }
   }
+  ///un jefecito pone una contrasena temporal q se va a mostrar una vez y el user tiene que cambiarla al ingresar
+  Future<void> _restablecerPassword() async {
+    final nombre =
+        '${widget.usuario['nombre'] ?? ''} ${widget.usuario['apellido'] ?? ''}'
+            .trim();
+    final confirmar = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: AppColors.surface,
+        title: Text('Restablecer contraseña', style: AppTextStyles.heading3),
+        content: Text(
+          'Se va a generar una contraseña temporal para $nombre. '
+          'Tendrá que cambiarla al ingresar.',
+          style: AppTextStyles.bodySecondary,
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Cancelar'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('Restablecer'),
+          ),
+        ],
+      ),
+    );
+    if (confirmar != true || !mounted) return;
+
+    final resultado = await UsuarioService.restablecerPassword(
+      widget.usuario['idusuario'],
+    );
+    if (!mounted) return;
+
+    if (resultado['success'] != true) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(resultado['error'] ?? 'No se pudo restablecer la contraseña'),
+          backgroundColor: AppColors.error,
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+      return;
+    }
+
+    final temporal = resultado['password_temporal'].toString();
+    await showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: AppColors.surface,
+        title: Text('Contraseña temporal', style: AppTextStyles.heading3),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Pasásela a $nombre. Se muestra una sola vez.',
+              style: AppTextStyles.bodySecondary,
+            ),
+            const SizedBox(height: 16),
+            SelectableText(temporal, style: AppTextStyles.heading2),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Clipboard.setData(ClipboardData(text: temporal)),
+            child: const Text('Copiar'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Listo'),
+          ),
+        ],
+      ),
+    );
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -376,6 +456,24 @@ class _EditarUsuarioScreenState extends State<EditarUsuarioScreen> {
                               color: Colors.white, strokeWidth: 2),
                         )
                       : Text('Guardar cambios', style: AppTextStyles.button),
+                ),
+              ),
+               const SizedBox(height: 12),
+              SizedBox(
+                width: double.infinity,
+                height: 50,
+                child: OutlinedButton.icon(
+                  onPressed: _isLoading ? null : _restablecerPassword,
+                  icon: const Icon(Icons.lock_reset_rounded,
+                      color: AppColors.warning),
+                  label: const Text('Restablecer contraseña',
+                      style: TextStyle(color: AppColors.warning)),
+                  style: OutlinedButton.styleFrom(
+                    side: const BorderSide(color: AppColors.warning),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
                 ),
               ),
               const SizedBox(height: 24),
